@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>侘寂 — わびさび · 不完全の美</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Old+Mincho:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ───────────────────────── 余白の美 ───────────────────────── */
+:root{
+  --washi:#efe9dd;          /* 和紙 */
+  --washi-2:#e7dfd0;        /* 影 */
+  --sumi:#33302a;           /* 墨 */
+  --sumi-soft:#6f685c;
+  --faint:#a89e8c;
+  --kin:#b08d4f;            /* 金 — kintsugi */
+  --kaki:#bf5b3e;           /* 柿 — 唯一の差し色 */
+  --mincho:"Shippori Mincho","Hiragino Mincho ProN",serif;
+  --old:"Zen Old Mincho",serif;
+  --garamond:"Cormorant Garamond",Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--washi);
+  color:var(--sumi);
+  font-family:var(--mincho);
+  line-height:1.9;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--kaki);color:var(--washi)}
+
+/* 和紙の質感 */
+.grain{
+  position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62 0 0 0 0 0.58 0 0 0 0 0.50 0 0 0 0.42 0'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.edge{
+  position:fixed;inset:0;z-index:51;pointer-events:none;
+  box-shadow:inset 0 0 180px rgba(120,105,80,.16);
+}
+
+/* ───────── 進捗の糸 ───────── */
+.thread{position:fixed;top:0;left:clamp(14px,3vw,40px);width:1px;height:100vh;background:rgba(51,48,42,.12);z-index:40}
+.thread i{position:absolute;top:0;left:-1px;width:3px;height:0;background:var(--kin);box-shadow:0 0 8px rgba(176,141,79,.5)}
+
+/* ───────── 序 ───────── */
+.intro{
+  min-height:100svh;display:grid;align-content:center;
+  padding:0 clamp(28px,12vw,200px);position:relative;
+}
+.intro .season{
+  position:absolute;top:clamp(40px,8vh,90px);right:clamp(28px,10vw,160px);
+  writing-mode:vertical-rl;font-family:var(--old);font-size:clamp(13px,1.6vw,17px);
+  letter-spacing:.7em;color:var(--faint);
+  opacity:0;animation:fade 2.4s ease 1.6s forwards;
+}
+.mark{
+  font-family:var(--garamond);font-style:italic;font-size:clamp(13px,1.8vw,16px);
+  letter-spacing:.46em;text-indent:.46em;color:var(--kaki);margin-bottom:clamp(28px,5vh,56px);
+  opacity:0;animation:fade 2s ease .4s forwards;
+}
+.intro h1{
+  font-family:var(--old);font-weight:400;
+  font-size:clamp(78px,21vw,260px);line-height:.92;letter-spacing:.06em;
+  color:var(--sumi);
+}
+.intro h1 span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(18px)}
+.intro h1 .a{animation:bloom 2.6s cubic-bezier(.2,.7,.25,1) .7s forwards}
+.intro h1 .b{animation:bloom 2.6s cubic-bezier(.2,.7,.25,1) 1.15s forwards}
+@keyframes bloom{to{opacity:1;filter:blur(0);transform:none}}
+.intro .romaji{
+  font-family:var(--garamond);font-size:clamp(18px,3.4vw,34px);font-weight:500;
+  letter-spacing:.34em;color:var(--sumi-soft);margin-top:clamp(24px,4vh,40px);
+  opacity:0;animation:fade 2.4s ease 1.9s forwards;
+}
+.intro .lede{
+  max-width:40ch;margin-top:clamp(28px,5vh,48px);
+  font-size:clamp(15px,2vw,18px);color:var(--sumi-soft);line-height:2.2;
+  opacity:0;animation:fade 2.6s ease 2.3s forwards;
+}
+.scroll-cue{
+  position:absolute;bottom:clamp(30px,6vh,56px);left:clamp(28px,12vw,200px);
+  font-family:var(--garamond);font-style:italic;font-size:14px;letter-spacing:.2em;color:var(--faint);
+  opacity:0;animation:fade 2s ease 2.8s forwards;
+}
+.scroll-cue::after{content:"";display:block;width:1px;height:46px;margin-top:12px;background:linear-gradient(var(--faint),transparent);animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scaleY(.5);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:.9}}
+@keyframes fade{to{opacity:1}}
+
+/* ───────── 一般 ───────── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.6s cubic-bezier(.2,.7,.25,1),transform 1.6s cubic-bezier(.2,.7,.25,1)}
+.reveal.show{opacity:1;transform:none}
+.reveal.d1{transition-delay:.2s}.reveal.d2{transition-delay:.4s}.reveal.d3{transition-delay:.6s}
+
+section{position:relative}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(80px,18vh,220px) clamp(28px,8vw,90px)}
+
+/* ───────── 円相 ───────── */
+.enso-sec{display:grid;place-items:center;text-align:center;min-height:90vh}
+.enso{width:min(58vmin,440px);height:min(58vmin,440px)}
+.enso path{
+  fill:none;stroke:var(--sumi);stroke-width:9;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;
+}
+.enso-sec.show .enso path{transition:stroke-dashoffset 3.4s cubic-bezier(.4,0,.2,1);stroke-dashoffset:0}
+.enso-sec blockquote{
+  margin-top:clamp(36px,7vh,72px);font-family:var(--old);
+  font-size:clamp(22px,4vw,40px);letter-spacing:.16em;line-height:1.7;color:var(--sumi);
+}
+.enso-sec cite{
+  display:block;margin-top:22px;font-family:var(--garamond);font-style:italic;
+  font-size:clamp(14px,1.8vw,17px);letter-spacing:.2em;color:var(--faint);
+}
+
+/* ───────── 三原則 — 非対称グリッド ───────── */
+.tenets{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+@media(max-width:760px){.tenets{grid-template-columns:1fr}}
+.tenet{padding-bottom:clamp(30px,5vh,56px);border-bottom:1px solid rgba(51,48,42,.12)}
+.tenet:nth-child(odd){margin-top:clamp(0px,9vh,90px)}
+.tenet .kanji{font-family:var(--old);font-size:clamp(44px,7vw,84px);line-height:1;color:var(--sumi)}
+.tenet .en{font-family:var(--garamond);font-style:italic;font-size:clamp(16px,2.2vw,22px);color:var(--kaki);letter-spacing:.1em;margin:14px 0 16px}
+.tenet p{font-size:clamp(14px,1.7vw,16.5px);color:var(--sumi-soft);line-height:2.1;max-width:34ch}
+
+/* ───────── 金継ぎ ───────── */
+.kintsugi{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(34px,7vw,90px);align-items:center}
+@media(max-width:760px){.kintsugi{grid-template-columns:1fr}}
+.kintsugi .bowl{position:relative;display:grid;place-items:center}
+.kintsugi svg{width:min(80%,360px);height:auto;overflow:visible}
+.bowl-body{fill:var(--washi-2);stroke:var(--sumi);stroke-width:2.5;opacity:.92}
+.seam{fill:none;stroke:var(--kin);stroke-width:3.2;stroke-linecap:round;
+  filter:drop-shadow(0 0 3px rgba(176,141,79,.5));
+  stroke-dasharray:1;stroke-dashoffset:1}
+.show .seam{transition:stroke-dashoffset 2.8s ease .4s;stroke-dashoffset:0}
+.kintsugi h2{font-family:var(--old);font-size:clamp(30px,5vw,52px);letter-spacing:.1em;line-height:1.4;margin-bottom:24px}
+.kintsugi h2 b{color:var(--kin);font-weight:500}
+.kintsugi p{font-size:clamp(15px,1.9vw,17px);color:var(--sumi-soft);line-height:2.2;margin-bottom:18px;max-width:42ch}
+.kintsugi .en{font-family:var(--garamond);font-style:italic;color:var(--faint);font-size:clamp(14px,1.7vw,16px)}
+
+/* ───────── 余白 ───────── */
+.ma{min-height:80vh;display:grid;place-items:center;text-align:center;padding:0 24px}
+.ma p{font-family:var(--old);font-size:clamp(26px,5vw,52px);letter-spacing:.3em;color:var(--sumi);line-height:1.8}
+.ma small{display:block;margin-top:28px;font-family:var(--garamond);font-style:italic;letter-spacing:.24em;color:var(--faint);font-size:clamp(13px,1.7vw,16px)}
+
+/* ───────── 跋 ───────── */
+.coda{text-align:center;padding-bottom:clamp(40px,8vh,90px)}
+.coda .seal{
+  display:inline-grid;place-items:center;width:64px;height:64px;margin-bottom:30px;
+  border:1.5px solid var(--kaki);color:var(--kaki);font-family:var(--old);font-size:30px;
+  border-radius:3px;transform:rotate(-3deg);
+}
+.coda p{font-family:var(--garamond);font-style:italic;font-size:clamp(16px,2.4vw,22px);color:var(--sumi-soft);letter-spacing:.08em;line-height:2;max-width:46ch;margin:0 auto}
+.nav-styles{margin-top:48px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.nav-styles a{font-family:var(--garamond);font-style:italic;font-size:15px;letter-spacing:.12em;color:var(--faint);padding-bottom:3px;border-bottom:1px solid transparent;transition:.4s}
+.nav-styles a:hover{color:var(--kaki);border-color:var(--kaki)}
+.nav-styles a[aria-current]{color:var(--sumi);border-color:var(--sumi)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.3s!important}
+}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="edge"></div>
+<div class="thread" aria-hidden="true"><i id="thr"></i></div>
+
+<!-- 序 -->
+<section class="intro">
+  <span class="season">晩秋 ・ 霜降のころ</span>
+  <p class="mark">the beauty of imperfect, impermanent, incomplete</p>
+  <h1><span class="a">侘</span><span class="b">寂</span></h1>
+  <p class="romaji">wabi &middot; sabi</p>
+  <p class="lede">器に走る一本のひび。色あせた木目。欠けた月。<br>完全でないものの中に、いちばん静かな美しさが宿る。</p>
+  <div class="scroll-cue">scroll, slowly</div>
+</section>
+
+<!-- 円相 -->
+<section class="enso-sec reveal">
+  <svg class="enso" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M104,22 C150,18 182,56 180,102 C178,150 140,180 96,178 C52,176 20,142 22,98 C24,58 52,28 92,22"/>
+  </svg>
+  <blockquote>足るを知る</blockquote>
+  <cite>to know that enough is enough</cite>
+</section>
+
+<!-- 三原則 -->
+<section>
+  <div class="wrap">
+    <div class="tenets">
+      <article class="tenet reveal">
+        <div class="kanji">侘</div>
+        <div class="en">wabi — quiet simplicity</div>
+        <p>華やかさを削ぎ落とした先に残る、つつましさ。一輪の花、一杯の茶。少ないことは、貧しさではなく豊かさである。</p>
+      </article>
+      <article class="tenet reveal d1">
+        <div class="kanji">寂</div>
+        <div class="en">sabi — the grace of age</div>
+        <p>時が触れたものだけがまとう、しずかな味わい。錆び、ひび、色あせ。古びることは、美しくなること。</p>
+      </article>
+      <article class="tenet reveal d1">
+        <div class="kanji">間</div>
+        <div class="en">ma — the space between</div>
+        <p>描かれていない余白こそが、絵を生かす。語られない沈黙が、言葉を深める。何もない、を慈しむ。</p>
+      </article>
+      <article class="tenet reveal d2">
+        <div class="kanji">無常</div>
+        <div class="en">mujō — nothing lasts</div>
+        <p>咲く花も、散る花も、同じひとつのいのち。移ろうからこそ、いまこの一瞬が、かけがえなく愛おしい。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 余白 -->
+<section class="ma reveal">
+  <div>
+    <p>花は半開、酒は微酔</p>
+    <small>the flower half-open, the wine half-drunk &mdash; therein lies the height of delight</small>
+  </div>
+</section>
+
+<!-- 金継ぎ -->
+<section>
+  <div class="wrap">
+    <div class="kintsugi reveal">
+      <div class="bowl">
+        <svg viewBox="0 0 240 200" aria-hidden="true">
+          <path class="bowl-body" d="M30,70 C30,64 38,60 50,60 L190,60 C202,60 210,64 210,70 C208,120 176,170 120,172 C64,170 32,120 30,70 Z"/>
+          <!-- 金の継ぎ目 -->
+          <path class="seam" d="M120,60 C116,80 128,92 122,110 C117,126 130,140 120,172"/>
+          <path class="seam" d="M122,110 C136,116 150,110 168,118" style="transition-delay:.9s"/>
+          <path class="seam" d="M121,92 C108,96 96,90 80,98" style="transition-delay:1.2s"/>
+        </svg>
+      </div>
+      <div>
+        <h2>金継ぎ<br><b>kintsugi</b></h2>
+        <p>割れた器を捨てるのではなく、金の漆でその傷をつなぐ。継いだ跡を隠さず、むしろ際立たせる。</p>
+        <p>壊れた歴史もまた、その器の物語の一部だから。</p>
+        <p class="en">The wound, mended in gold, becomes the most beautiful part of the bowl.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 跋 -->
+<section class="coda">
+  <div class="wrap">
+    <div class="seal">寂</div>
+    <p>Nothing is finished. Nothing is permanent. Nothing is perfect.<br>&mdash; and in that, everything is exactly as it should be.</p>
+    <nav class="nav-styles">
+      <a href="index.html">墨境 · 水墨</a>
+      <a href="cyberpunk.html">霓虹都 · 賽博朋克</a>
+      <a href="wabisabi.html" aria-current="page">侘寂 · わびさび</a>
+    </nav>
+  </div>
+</section>
+
+<script>
+/* 進捗の糸 */
+const thr=document.getElementById('thr');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  thr.style.height=(p*100).toFixed(2)+'%';
+},{passive:true});
+
+/* ゆっくりとした顕れ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}
+}),{threshold:.22,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
